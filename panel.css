@@ -132,6 +132,8 @@ body { margin: 0; background: #f7f3ec; color: #2f2320; }
 .pn-attempt-head strong, .pn-list strong, .pn-row-main strong, .pn-row-main em, .pn-line {
     unicode-bidi: plaintext;
 }
+.pn-name-ar { display: block; }
+.pn-name-en { display: block; direction: ltr; unicode-bidi: isolate; text-align: start; font-size: 11px; font-weight: 400; color: #8a7a70; margin-top: 2px; }
 .pn-ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; font-size: 11px; color: #8a7a70; }
 .pn-danger { display: flex; flex-direction: column; gap: 7px; padding: 10px; border-radius: 12px; background: #fdf1f0; border: 1px solid #f3d6d3; }
 
