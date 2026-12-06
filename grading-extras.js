@@ -18,7 +18,7 @@
 
     var prompts = {};
     function loadPrompts() {
-        return fetch(S + '/rest/v1/content_questions?select=id,prompt,model_answer&limit=5000', { headers: H() })
+        return fetch(S + '/rest/v1/content_questions?select=id,prompt&limit=5000', { headers: H() })
             .then(function (r) { return r.json(); })
             .then(function (rows) { (rows || []).forEach(function (q) { prompts[q.id] = q; }); })
             .catch(function () {});
