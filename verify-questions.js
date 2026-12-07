@@ -50,10 +50,26 @@
     }).catch(function () { return 0; });
   }
 
+  function fetchAll(path) {
+    var out = [], off = 0;
+    function step() {
+      return api(path + '&limit=1000&offset=' + off)
+        .then(function (r) { return r.json(); })
+        .then(function (rows) {
+          if (!Array.isArray(rows) || !rows.length) return out;
+          out = out.concat(rows);
+          off += rows.length;
+          if (rows.length < 1000) return out;
+          return step();
+        });
+    }
+    return step();
+  }
+
   function loadCounts() {
     return Promise.all([
       countQuery(''),
-      api('/content_questions?select=id,source&active=eq.true&source=not.is.null&limit=20000').then(function (r) { return r.json(); }).catch(function () { return []; })
+      fetchAll('/content_questions?select=id,source&active=eq.true&source=not.is.null').catch(function () { return []; })
     ]).then(function (res) {
       var ver = (res[1] || []).filter(function (q) { return q.source != null && String(q.source).trim() !== ''; }).length;
       state.counts = { total: res[0], verified: ver, draft: Math.max(0, res[0] - ver) };
